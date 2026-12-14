@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "section1": {
+      "type": "home-hero",
+      "settings": {}
+    },
+    "section2": {
+      "type": "featured-ducks",
+      "settings": {}
+    },
+    "section3": {
+      "type": "duck-story",
+      "settings": {}
+    },
+    "section4": {
+      "type": "duck-faq",
+      "settings": {}
+    }
+  },
+  "order": [
+    "section1",
+    "section2",
+    "section3",
+    "section4"
+  ]
+}

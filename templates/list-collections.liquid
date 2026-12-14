@@ -1,0 +1,1 @@
+<section class="shell section-space"><h1>Collections</h1><div class="catalog-grid">{% for collection in collections %}<article class="catalog-card"><a href="{{ collection.url }}">{% if collection.image != blank %}{{ collection.image | image_url: width: 600 | image_tag: loading: 'lazy' }}{% endif %}<h2>{{ collection.title | escape }}</h2></a></article>{% endfor %}</div></section>

@@ -1,0 +1,15 @@
+{% assign current_variant = item.selected_or_first_available_variant %}
+{% assign show_compare = false %}{% if current_variant.compare_at_price != blank %}{% if current_variant.compare_at_price > current_variant.price %}{% assign show_compare = true %}{% endif %}{% endif %}
+<div class="purchase" data-purchase>
+  <div class="price-line"><span class="price" data-price>{{ current_variant.price | money }}</span><s data-compare {% unless show_compare %}hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s></div>
+  {% if cart.taxes_included %}<p class="fine-print">Inclusive of applicable taxes.</p>{% endif %}
+  {% form 'product', item, id: form_id, class: 'buy-form' %}
+    {% if item.has_only_default_variant %}<input type="hidden" name="id" value="{{ current_variant.id }}">
+    {% else %}<label for="variant-{{ form_id }}">Choose your option</label><select id="variant-{{ form_id }}" name="id" data-variant>
+      {% for variant in item.variants %}<option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" data-compare="{% if variant.compare_at_price != blank and variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}" data-available="{{ variant.available }}" {% if variant.featured_image != blank %}data-variant-image="{{ variant.featured_image | image_url: width: 1200 }}"{% endif %} {% if variant.id == current_variant.id %}selected{% endif %}>{{ variant.title | escape }}{% unless variant.available %} — Sold out{% endunless %}</option>{% endfor %}
+    </select>{% endif %}
+    <div class="buy-row"><div class="quantity"><label for="qty-{{ form_id }}">Quantity</label><input id="qty-{{ form_id }}" type="number" name="quantity" value="1" min="1" step="1" inputmode="numeric"></div><button class="button add-button" type="submit" name="add" data-add {% unless current_variant.available %}disabled{% endunless %}>{% if current_variant.available %}Add to bag ♡{% else %}Sold out{% endif %}</button></div>
+    {% if settings.dynamic_checkout %}{{ form | payment_button }}{% endif %}
+  {% endform %}
+  <p class="fine-print">Shipping and available payment options are shown at checkout.</p>
+</div>

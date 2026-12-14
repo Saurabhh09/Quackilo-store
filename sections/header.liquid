@@ -1,0 +1,12 @@
+{% assign featured = settings.hero_product %}
+{% assign other_product = false %}
+{% if request.page_type == 'product' and featured != blank and product.id != featured.id %}{% assign other_product = true %}{% endif %}
+{% if settings.festive %}<div class="announcement"><span aria-hidden="true">✦</span> {{ settings.festive_message | escape }} <span aria-hidden="true">✦</span></div>{% endif %}
+<header class="site-header"><div class="shell header-inner">
+  <a class="brand" href="{{ routes.root_url }}" aria-label="{% if other_product %}{{ shop.name | escape }}{% else %}Quackilo home{% endif %}">
+    {% if other_product %}<span class="brand-text">{{ shop.name | escape }}</span>{% elsif settings.logo != blank %}{{ settings.logo | image_url: width: 360 | image_tag: width: 180, loading: 'eager', alt: 'Quackilo' }}{% else %}<img src="{{ 'quackilo-logo.webp' | asset_url }}" alt="Quackilo" width="180" height="120">{% endif %}
+  </a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="{{ routes.root_url }}">Home</a>{% if featured != blank %}<a href="{{ featured.url }}">Shop Ducks</a>{% if request.page_type == 'index' %}<a href="#how-it-works">How it works</a>{% endif %}{% endif %}<a href="{{ routes.all_products_collection_url }}">All products</a><a href="{{ routes.root_url }}#contact">Contact</a></nav>
+  <a class="cart-link" href="{{ routes.cart_url }}" aria-label="Shopping bag, {{ cart.item_count }} items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span>Bag</span><b>{{ cart.item_count }}</b></a>
+</div></header>
+{% schema %}{"name":"Quackilo header","settings":[]}{% endschema %}

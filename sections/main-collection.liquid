@@ -1,0 +1,2 @@
+<section class="shell section-space"><div class="section-heading"><h1>{{ collection.title | escape }}</h1><div class="rte">{{ collection.description }}</div></div>{% paginate collection.products by 24 %}<div class="catalog-grid">{% for item in collection.products %}{% render 'product-card', item: item %}{% else %}<p>No products available.</p>{% endfor %}</div>{% if paginate.pages > 1 %}<nav class="pagination">{{ paginate | default_pagination }}</nav>{% endif %}{% endpaginate %}</section>
+{% schema %}{"name":"Collection products","settings":[]}{% endschema %}

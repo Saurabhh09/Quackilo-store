@@ -1,0 +1,6 @@
+<div class="gallery" data-gallery>
+  {% assign main_image = item.selected_or_first_available_variant.featured_image | default: item.featured_image %}
+  <div class="gallery-main">{% if main_image != blank %}{{ main_image | image_url: width: 1200 | image_tag: widths: '360,540,720,1000,1200', sizes: '(min-width: 900px) 48vw, 100vw', loading: 'lazy', alt: item.title, class: 'main-product-image' }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}{% endif %}</div>
+  {% if item.images.size > 1 %}<div class="thumbnails" aria-label="Product images">{% for image in item.images limit: 12 %}<button type="button" class="thumb{% if image.id == main_image.id %} selected{% endif %}" data-image="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: item.title | escape }}" aria-label="View image {{ forloop.index }}" aria-pressed="{% if image.id == main_image.id %}true{% else %}false{% endif %}">{{ image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button>{% endfor %}</div>{% endif %}
+  {% for media in item.media %}{% if media.media_type == 'video' %}<div class="product-video">{{ media | video_tag: controls: true, preload: 'none', image_size: '800x' }}</div>{% elsif media.media_type == 'external_video' %}<div class="product-video">{{ media | external_video_tag: loading: 'lazy' }}</div>{% endif %}{% endfor %}
+</div>

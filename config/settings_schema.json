@@ -1,0 +1,103 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Quackilo Festive",
+    "theme_version": "1.0.0",
+    "theme_author": "Solvenest",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand and featured product",
+    "settings": [
+      {
+        "type": "product",
+        "id": "hero_product",
+        "label": "Featured product \u2014 select Happy Ducks climbing toy"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Custom logo (optional)"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon (optional)"
+      },
+      {
+        "type": "checkbox",
+        "id": "dynamic_checkout",
+        "label": "Show accelerated checkout",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Christmas styling",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "festive",
+        "label": "Enable Christmas styling",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "festive_message",
+        "label": "Festive announcement",
+        "default": "Little Christmas moments. Big happy smiles!"
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "ink",
+        "label": "Deep cocoa text",
+        "default": "#59401D"
+      },
+      {
+        "type": "color",
+        "id": "rose",
+        "label": "Terracotta accent",
+        "default": "#A64A20"
+      },
+      {
+        "type": "color",
+        "id": "blush",
+        "label": "Duck yellow",
+        "default": "#FFD65A"
+      },
+      {
+        "type": "color",
+        "id": "lavender",
+        "label": "Sky blue",
+        "default": "#B4DDE9"
+      },
+      {
+        "type": "color",
+        "id": "cream",
+        "label": "Warm cream",
+        "default": "#FFF8E6"
+      }
+    ]
+  },
+  {
+    "name": "Contact and social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Customer support email"
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram profile URL"
+      }
+    ]
+  }
+]

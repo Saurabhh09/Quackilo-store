@@ -1,0 +1,15 @@
+{
+  "current": {
+    "festive": true,
+    "festive_message": "Little Christmas moments. Big happy smiles!",
+    "ink": "#59401D",
+    "rose": "#A64A20",
+    "blush": "#FFD65A",
+    "lavender": "#B4DDE9",
+    "cream": "#FFF8E6",
+    "dynamic_checkout": false
+  },
+  "presets": {
+    "Quackilo Festive": {}
+  }
+}
