@@ -1,5 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
+    "hero_product": "lala-small-duck-climb-stairs-toy-roller-coaster-with-flashing-lights-music-3-ducks",
+    "dynamic_checkout": false,
     "festive": true,
     "festive_message": "Little Christmas moments. Big happy smiles!",
     "ink": "#59401D",
@@ -7,7 +18,17 @@
     "blush": "#FFD65A",
     "lavender": "#B4DDE9",
     "cream": "#FFF8E6",
-    "dynamic_checkout": false
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "content_for_index": []
   },
   "presets": {
     "Quackilo Festive": {}
